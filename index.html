@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forget Me - A Novel of Devotion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a2e 50%, #16213e 100%);
+            color: #e8d9c8;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Animated background elements */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); opacity: 0.1; }
+            50% { transform: translateY(-20px); opacity: 0.2; }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(139, 69, 19, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(75, 0, 130, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -150px;
+            right: -100px;
+            animation: float 25s ease-in-out infinite reverse;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        header {
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 2px solid rgba(232, 217, 200, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(232, 217, 200, 0.5), transparent);
+        }
+
+        h1 {
+            font-size: 3.5em;
+            font-weight: normal;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #e8d9c8 0%, #c9a961 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 4s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(201, 169, 97, 0); }
+            50% { text-shadow: 0 0 30px rgba(201, 169, 97, 0.3); }
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #b8a896;
+            font-style: italic;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .chapter {
+            margin: 60px 0;
+            padding: 40px;
+            background: rgba(26, 26, 46, 0.5);
+            border-left: 4px solid #c9a961;
+            border-radius: 4px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .chapter:hover {
+            background: rgba(26, 26, 46, 0.8);
+            border-left-color: #e8d9c8;
+            transform: translateX(10px);
+        }
+
+        .chapter h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #c9a961;
+            font-weight: normal;
+            letter-spacing: 3px;
+        }
+
+        .chapter p {
+            margin-bottom: 15px;
+            font-size: 1.05em;
+            color: #d4c5b9;
+            line-height: 1.9;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 40px 0;
+            font-size: 1.5em;
+            color: #c9a961;
+            letter-spacing: 10px;
+        }
+
+        /* Character cards */
+        .characters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 80px 0;
+        }
+
+        .character-card {
+            background: rgba(26, 26, 46, 0.6);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(201, 169, 97, 0.3);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .character-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(201, 169, 97, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .character-card:hover::before {
+            left: 100%;
+        }
+
+        .character-card:hover {
+            border-color: #c9a961;
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(201, 169, 97, 0.15);
+        }
+
+        .character-card h3 {
+            font-size: 1.5em;
+            color: #c9a961;
+            margin-bottom: 10px;
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+
+        .character-role {
+            font-size: 0.9em;
+            color: #b8a896;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .character-description {
+            color: #d4c5b9;
+            font-size: 0.95em;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 2px solid rgba(232, 217, 200, 0.2);
+            color: #8b7355;
+            font-size: 0.9em;
+            margin-top: 80px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+                letter-spacing: 4px;
+            }
+
+            .chapter {
+                padding: 25px;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Forget Me</h1>
+        <p class="subtitle">A story of devotion beyond death</p>
+    </header>
+
+    <div class="container">
+        <div class="chapter">
+            <h2>The First Bite</h2>
+            <p>In a world consumed by shadows and shambling undead, love becomes the most dangerous weapon of all. She was bitten first—a moment of chaos in a crumbling city—and as the infection took hold, her eyes began to change. But he would not surrender. Every tremor, every sign of her transformation, only strengthened his resolve. Where others would have mercy-killed her, he chose a different path: faith in the impossible.</p>
+        </div>
+
+        <div class="divider">✦ ✦ ✦</div>
+
+        <div class="chapter">
+            <h2>The Sacrifice</h2>
+            <p>Then came his turn. The virus found him too, and in that moment of clarity, he made an impossible choice. He could not risk becoming what he feared—a monster that might harm her. So he became something else entirely: a prisoner within his own flesh. He severed his limbs, one by one. He took away his sight, ensuring he could never see her suffer from his own hand. He poured darkness into his ears, silencing the world and his own cries. He became defenseless, helpless, and in that vulnerability, something miraculous began to stir.</p>
+        </div>
+
+        <div class="divider">✦ ✦ ✦</div>
+
+        <div class="chapter">
+            <h2>The Cure</h2>
+            <p>She refused to abandon him. Just as he had not abandoned her, she clung to hope when hope seemed like madness. Through touch, through whispers he could not hear, through a love that transcended every biological boundary, they found what medicine could not provide. Two broken souls, stripped of everything except devotion to one another, slowly healed. Not because of science or strength, but because sometimes the most powerful force in any world—living or dying—is someone who refuses to let you fall alone.</p>
+        </div>
+
+        <div class="divider">✦ ✦ ✦</div>
+
+        <div class="characters">
+            <div class="character-card">
+                <h3>She</h3>
+                <p class="character-role">The First to Fall</p>
+                <p class="character-description">Bitten by circumstance, she became a symbol of transformation and survival. Her descent into something other was met not with abandonment, but with unwavering devotion. She would become the light that guided him back from darkness.</p>
+            </div>
+
+            <div class="character-card">
+                <h3>He</h3>
+                <p class="character-role">The Willing Sacrifice</p>
+                <p class="character-description">Faced with the choice between his own existence and her safety, he chose to become nothing—imprisoned within himself, stripped of senses and limbs. His sacrifice was the ultimate act of love in a world that had forgotten what love meant.</p>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <h2>A Story of Redemption</h2>
+            <p>In the ash and ruin of a world consumed by plague, their story stands as a monument to devotion. Not the sanitized love stories of before times, but something rawer—something that sees the worst in each other and chooses to love harder. They forgot the world. The world forgot them. But they never forgot each other, and that made all the difference.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 — A tale of love beyond the veil of death</p>
+    </footer>
+</body>
+</html>
